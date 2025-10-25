@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .main{
+            display: grid;
+            padding: 10px;
+            gap: 3px;
+            grid-template-columns: auto auto auto auto;
+            text-align: center;
+            background-color:rgba(211, 192, 192, 0.899);
+           
+    
+
+        }
+        #a{
+           grid-column: 1/5;
+           background-color: white;
+                 height: 70px;
+                 text-align: right;
+                 font-size: xx-large;
+
+
+
+        }
+        .b{
+        
+background-color: #81d4fa;
+padding: 10px;
+  height: 50px;
+                 font-size: bolder;
+                 
+
+
+        }
+        .c{
+                       grid-column: 1/5;
+background-color: #81d4fa;
+     height: 40px;
+                      height: 50px;
+                      width: 400px;
+                 font-size: xx-large;
+
+
+        }
+    button{
+        height:100%;
+        width:100%;
+background-color: #81d4fa;
+/* border: none; */
+font-weight: bold;
+cursor: pointer;
+
+
+        }
+
+        
+
+    </style>
+    
+</head>
+<body>
+
+
+<div style=" display: flex;justify-content: center;margin-top: 150px; ">
+<div class="main" style="border-color: red;">
+    <div id="a"> </div>
+    <div class="b"><button onclick="display('1')">1</button></div>
+    <div class="b"><button onclick="display('2')">2</button></div>
+    <div class="b"><button onclick="display('3')">3</button></div>
+    <div class="b"><button onclick="display('+')">+</button></div>
+
+    <div class="b"><button onclick="display('4')">4</button></div>
+    <div class="b"><button onclick="display('5')">5</button></div>
+    <div class="b"><button onclick="display('6')">6</button></div>
+    <div class="b"><button onclick="display('-')">-</button></div>
+
+    <div class="b"><button onclick="display('7')">7</button></div>
+    <div class="b"><button onclick="display('8')">8</button></div>
+    <div class="b"><button onclick="display('9')">9</button></div>
+    <div class="b"><button onclick="display('*')">*</button></div>
+
+    <div class="b"><button onclick="clearDisplay()">CE</button></div>
+    <div class="b"><button onclick="display('0')">0</button></div>
+    <div class="b"><button onclick="display('.')">.</button></div>
+    <div class="b"><button onclick="display('/')">/</button></div>
+
+    <div class="c"><button onclick="calculate()">=</button></div>
+</div>
+</div>
+<script>
+    
+   let displayElement = document.getElementById('a');
+
+      function display(value) {
+        displayElement.textContent += value;
+    }
+      function clearDisplay() {
+        displayElement.textContent = '';
+      
+    }
+
+
+     function calculate() {
+        try {
+            let result = eval(displayElement.textContent);
+            displayElement.textContent = result;
+        } catch (error) {
+            displayElement.textContent = "Error";
+        }
+    }
+    
+</script>
+  
+</body>
+</html>
